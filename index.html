@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thanh Trang Pharma — Trao tâm tín, gửi đồng hành</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#1E3A6B;           /* deep navy (IFPMA indigo → ThanhTrang navy) */
+    --ink-2:#152B52;
+    --accent:#2EAFC9;        /* IFPMA cyan accent */
+    --accent-dk:#1E93AD;
+    --green:#159A54;
+    --orange:#F0682E;
+    --text:#3A4654;
+    --muted:#6B7683;
+    --tint:#F1F6FB;          /* very light blue section bg */
+    --line:#E4EAF1;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Archivo',system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;font-size:16px;overflow-x:hidden}
+  h1,h2,h3,h4,p{overflow-wrap:break-word}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  h1,h2,h3,h4{color:var(--ink);font-weight:600;line-height:1.1;letter-spacing:-0.01em}
+  .accent{color:var(--accent)}
+
+  /* pill button with circular arrow — IFPMA style */
+  .pill{display:inline-flex;align-items:center;gap:12px;border:2px solid var(--accent);color:var(--accent);
+        border-radius:44px;padding:6px 8px 6px 20px;font-weight:600;font-size:16px;background:transparent;transition:.22s;cursor:pointer;line-height:1}
+  .pill .arw{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:15px;transition:.22s}
+  .pill:hover{background:var(--accent);color:#fff}
+  .pill:hover .arw{background:#fff;color:var(--accent);transform:translateX(2px)}
+  .pill.ink{border-color:var(--ink);color:var(--ink)}
+  .pill.ink .arw{background:var(--ink)}
+  .pill.ink:hover{background:var(--ink);color:#fff}
+  .pill.ink:hover .arw{background:#fff;color:var(--ink)}
+  .pill.light{border-color:rgba(255,255,255,.55);color:#fff}
+  .pill.light .arw{background:#fff;color:var(--ink)}
+  .pill.light:hover{background:#fff;color:var(--ink)}
+
+  /* section heading with small underline */
+  .sh{margin-bottom:40px}
+  .sh h2{font-size:clamp(30px,4vw,48px)}
+  .sh .u{width:56px;height:3px;background:var(--accent);border-radius:2px;margin-top:16px}
+  .sec{padding:90px 0}
+  .row-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+  .row-head .sh{margin-bottom:0}
+  .tint{background:var(--tint)}
+  .link{color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+  .link:hover{color:var(--accent-dk)}
+
+  /* ---------- HEADER ---------- */
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px}
+  .nav .logo img{height:46px}
+  .nav ul{display:flex;gap:26px;list-style:none;font-weight:600;font-size:15px;color:var(--ink)}
+  .nav ul a{display:inline-flex;align-items:center;gap:5px}
+  .nav ul a:hover{color:var(--accent)}
+  .nav ul .car{font-size:9px;opacity:.6}
+  .nav-right{display:flex;align-items:center;gap:16px;color:var(--ink)}
+  .nav-right .ico{width:20px;height:20px;opacity:.85;cursor:pointer}
+  .nav-right .sep{width:1px;height:22px;background:var(--line)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:0}
+  .burger span{width:26px;height:2px;background:var(--ink);border-radius:2px}
+  .mnav{display:none;flex-direction:column;background:#fff;border-bottom:1px solid var(--line)}
+  .mnav.open{display:flex}
+  .mnav a{padding:14px 28px;border-top:1px solid var(--line);font-weight:600;color:var(--ink)}
+
+  /* ---------- HERO ---------- */
+  .hero{background:radial-gradient(120% 120% at 20% 0%,var(--tint) 0%,#fff 55%);overflow:hidden;position:relative}
+  .hero-vp{overflow:hidden}
+  .hero-track{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+  .hero-slide{min-width:100%}
+  .hero .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:64px 28px 26px}
+  .hero-tag{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;margin-bottom:16px}
+  .hero h1{font-size:clamp(36px,5vw,58px);line-height:1.08;font-weight:600;min-height:2.16em}
+  .hero p.lead{font-size:17px;color:var(--muted);max-width:460px;margin-top:24px}
+  .hero .cta-row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .hero-ctrl{position:absolute;left:50%;transform:translateX(-50%);bottom:28px;width:100%;max-width:var(--maxw);padding:0 28px;display:flex;align-items:center;gap:18px;z-index:5}
+  .hero-dots{display:flex;gap:9px}
+  .hero-dots span{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.65);cursor:pointer;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.22)}
+  .hero-dots span.on{background:var(--accent);width:32px;border-radius:6px}
+  .hero-nav{display:flex;gap:10px;margin-left:auto}
+  .hero-nav button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:18px;cursor:pointer;transition:.2s;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .hero-nav button:hover{background:#fff;color:var(--accent)}
+  /* full-background hero slides (02/03/04) */
+  .hero-slide.hero-bg{position:relative;background-size:cover;background-position:center}
+  .hero-slide.hero-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,38,74,.92) 0%,rgba(18,38,74,.66) 46%,rgba(18,38,74,.15) 100%)}
+  .hero-slide.hero-bg .grid{position:relative;z-index:1;grid-template-columns:1fr}
+  .hero-slide.hero-bg .grid>div{max-width:640px}
+  .hero-slide.hero-bg .hero-tag{color:#7FD8EA}
+  .hero-slide.hero-bg h1{color:#fff}
+  .hero-slide.hero-bg h1 .accent{color:#63CFE4}
+  .hero-slide.hero-bg p.lead{color:#DCE7F6;max-width:560px}
+  .hero-slide.hero-bg .pill{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}
+  .hero-slide.hero-bg .pill .arw{background:#fff;color:var(--ink)}
+  .hero-slide.hero-bg .pill:hover{background:rgba(255,255,255,.16);color:#fff}
+  .hero-slide.hero-bg .pill.solid{background:#fff;color:var(--ink);border-color:#fff}
+  .hero-slide.hero-bg .pill.solid:hover{background:#e9f3f9}
+  /* leaf mask — the sprout-leaf shape from the ThanhTrang logo (matches IFPMA).
+     Inlined as a data URI so it also works when the file is opened directly via file:// */
+  .leaf{-webkit-mask:url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB2aWV3Qm94PSIwIDAgNzk4LjkgNzUzLjEiIHhtbDpzcGFjZT0icHJlc2VydmUiPjxwYXRoIGZpbGw9IiMwMDAiIGQ9Ik03NjkuNywyMDguN2MtNzUuNC0xNDYuNS0yNTMtMjI3LTQ1Mi4zLTIwNS4xQzI0NS44LDExLjQsMTc1LDMxLjksMTA2LjYsNjQuNEM3My41LDgwLDQxLjksOTguMywxMi4yLDExOC41IEMtMTAuMiwyODIuMi0xLjUsNDczLjMsMzUuOCw3NDhjMTguNywyLDM3LjQsMy41LDU2LjMsNC4zYzI1NC4yLDEwLjgsNDg3LjYtODgsNjU0LjgtMjU0LjJDODA2LjcsNDIzLjQsODE1LjgsMjk4LjIsNzY5LjcsMjA4LjciLz48L3N2Zz4K") center/100% 100% no-repeat;
+        mask:url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB2aWV3Qm94PSIwIDAgNzk4LjkgNzUzLjEiIHhtbDpzcGFjZT0icHJlc2VydmUiPjxwYXRoIGZpbGw9IiMwMDAiIGQ9Ik03NjkuNywyMDguN2MtNzUuNC0xNDYuNS0yNTMtMjI3LTQ1Mi4zLTIwNS4xQzI0NS44LDExLjQsMTc1LDMxLjksMTA2LjYsNjQuNEM3My41LDgwLDQxLjksOTguMywxMi4yLDExOC41IEMtMTAuMiwyODIuMi0xLjUsNDczLjMsMzUuOCw3NDhjMTguNywyLDM3LjQsMy41LDU2LjMsNC4zYzI1NC4yLDEwLjgsNDg3LjYtODgsNjU0LjgtMjU0LjJDODA2LjcsNDIzLjQsODE1LjgsMjk4LjIsNzY5LjcsMjA4LjciLz48L3N2Zz4K") center/100% 100% no-repeat}
+  .leaf-flip{transform:scaleX(-1)}
+  .blob{width:100%;aspect-ratio:798.9/753.1;object-fit:cover}
+
+  /* ---------- LATEST NEWS ---------- */
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding-bottom:46px;margin-bottom:44px;border-bottom:1px solid var(--line)}
+  .cat{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:5px 12px;border-radius:5px;color:#fff;background:var(--green)}
+  .cat.b{background:var(--accent)}
+  .cat.o{background:var(--orange)}
+  .cat.n{background:var(--ink)}
+  .feat .meta{color:var(--muted);font-size:13px;font-weight:600;margin-left:12px;letter-spacing:.04em}
+  .feat h3{font-size:30px;margin:18px 0 0;line-height:1.18}
+  .feat h3 a:hover{color:var(--accent)}
+  .feat .r img{width:100%;height:320px;object-fit:cover;border-radius:16px}
+  .feat .r p{color:var(--muted);margin:18px 0 16px;font-size:15.5px}
+  .news3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+  .news3 .it{border-top:3px solid var(--line);padding-top:20px}
+  .news3 .it h4{font-size:18px;margin-top:14px;line-height:1.28;font-weight:600}
+  .news3 .it h4 a:hover{color:var(--accent)}
+
+  /* ---------- INITIATIVES SLIDER ---------- */
+  .slider{position:relative;overflow:hidden}
+  .slides{display:flex;transition:transform .5s ease}
+  .slide{min-width:100%;display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+  .slide .txt{display:flex;flex-direction:column;justify-content:center}
+  .slide .txt .tag{color:var(--accent);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px;margin-bottom:14px}
+  .slide .txt h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:16px;line-height:1.18}
+  .slide .txt p{color:var(--muted);margin-bottom:26px;font-size:15.5px}
+  .slide img{width:100%;aspect-ratio:798.9/753.1;object-fit:cover}
+  .sl-ctrl{display:flex;gap:10px;margin-top:24px}
+  .sl-ctrl button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:18px;cursor:pointer;transition:.2s}
+  .sl-ctrl button:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---------- COLLABORATING BAND ---------- */
+  .collab{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .collab img{width:100%;aspect-ratio:798.9/753.1;object-fit:cover}
+  .collab h2{font-size:clamp(28px,3.6vw,44px);line-height:1.12;margin-bottom:22px}
+  .collab p{color:var(--muted);font-size:16.5px;margin-bottom:14px}
+  .collab .em{color:var(--ink);font-weight:600}
+
+  /* ---------- AREAS OF WORK ---------- */
+  .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .area{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 0 26px;overflow:hidden;transition:.22s}
+  .area:hover{transform:translateY(-6px);box-shadow:0 20px 46px rgba(30,58,107,.12)}
+  .area .ph{height:150px;overflow:hidden}
+  .area .ph img{width:100%;height:100%;object-fit:cover;transition:.4s}
+  .area:hover .ph img{transform:scale(1.06)}
+  .area .b{padding:24px 26px 0}
+  .area .n{position:relative;width:50px;height:48px;margin-bottom:10px}
+  .area .n svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .area .n i{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;font-style:normal;padding-right:2px}
+  .area h3{font-size:20px;margin:8px 0 10px}
+  .area p{color:var(--muted);font-size:14.5px}
+
+  /* ---------- SOLUTIONS (Initiatives-style poster carousel) ---------- */
+  .init{position:relative;border-radius:22px;overflow:hidden;background:var(--tint);box-shadow:0 18px 44px rgba(30,58,107,.10)}
+  .init-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+  .init-slide{min-width:100%;display:grid;grid-template-columns:1fr 1.15fr;min-height:440px}
+  .init-slide .txt{padding:54px 52px 118px;display:flex;flex-direction:column;justify-content:center}
+  .init-slide .txt .tag{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;margin-bottom:16px}
+  .init-slide .txt h3{font-size:clamp(26px,3vw,34px);line-height:1.14;margin-bottom:16px}
+  .init-slide .txt p{color:var(--muted);font-size:16px;margin-bottom:26px;max-width:440px}
+  .init-slide .txt .pill{align-self:flex-start}
+  .init-slide .poster{position:relative;overflow:hidden}
+  .init-slide .poster img{width:100%;height:100%;object-fit:cover;display:block}
+  .init-slide .poster .badge{position:absolute;left:24px;top:24px;background:rgba(18,38,74,.72);color:#fff;font-weight:600;font-size:13px;padding:8px 16px;border-radius:40px;backdrop-filter:blur(4px)}
+  .init-foot{position:absolute;left:52px;bottom:42px;display:flex;align-items:center;gap:24px;z-index:2}
+  .init-nav{display:flex;gap:10px}
+  .init-nav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--accent);background:transparent;color:var(--accent);font-size:18px;cursor:pointer;transition:.2s}
+  .init-nav button:hover{background:var(--accent);color:#fff}
+  .init-dots{display:flex;gap:9px}
+  .init-dots span{width:11px;height:11px;border-radius:50%;border:1.6px solid var(--accent);opacity:.5;cursor:pointer;transition:.25s}
+  .init-dots span.on{background:var(--accent);opacity:1;width:30px;border-radius:6px}
+  /* product cards */
+  /* product marquee (Vinamilk-style auto-sliding strip) */
+  .pmark-title{font-weight:600;color:var(--ink);font-size:22px;margin:48px 0 24px}
+  .pmarquee{position:relative;overflow:hidden;margin-left:calc(50% - 50vw);width:100vw;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .pmarquee-track{display:flex;gap:26px;width:max-content;animation:pslide 45s linear infinite}
+  .pmarquee:hover .pmarquee-track{animation-play-state:paused}
+  @keyframes pslide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .pcell{flex:0 0 auto;width:228px;text-align:center}
+  .pcell .ph{background:var(--tint);border-radius:20px;height:228px;display:grid;place-items:center;transition:.25s}
+  .pcell:hover .ph{box-shadow:0 16px 38px rgba(30,58,107,.14);transform:translateY(-6px)}
+  .pcell .ph svg{width:118px;height:118px}
+  .pcell .ph img{max-width:75%;max-height:78%;object-fit:contain}
+  .pcell .nm{margin-top:14px;font-weight:600;color:var(--ink);font-size:14.5px;line-height:1.32;padding:0 10px}
+  .pcell .br{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:.7;margin-top:3px}
+
+  /* ---------- STATS (bento grid) ---------- */
+  .stat-bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:18px;
+    grid-template-areas:"big big img s1" "s2 quote quote s3"}
+  .bt{border-radius:18px;padding:28px 26px;display:flex;flex-direction:column;justify-content:center;min-height:176px;border:1px solid var(--line)}
+  .bt.big{grid-area:big;background:var(--ink);border-color:var(--ink);color:#fff}
+  .bt.big b{font-size:clamp(40px,5vw,58px);font-weight:800;line-height:1;color:#fff;display:block}
+  .bt.big .lbl{font-weight:600;margin-top:14px;font-size:16px}
+  .bt.big .d{color:#B9C6DE;font-size:13.5px;margin-top:8px;line-height:1.45}
+  .bt.s{background:var(--tint)}
+  .bt.s1{grid-area:s1}.bt.s2{grid-area:s2}.bt.s3{grid-area:s3}
+  .bt.s b{font-size:clamp(28px,3.4vw,40px);font-weight:800;color:var(--ink);line-height:1;display:block}
+  .bt.s .lbl{font-weight:600;color:var(--ink);margin-top:10px;font-size:14px}
+  .bt.accent{background:var(--accent);border-color:var(--accent)}
+  .bt.accent b,.bt.accent .lbl{color:#fff}
+  .bt.img{grid-area:img;padding:0;overflow:hidden;border:0}
+  .bt.img img{width:100%;height:100%;object-fit:cover}
+  .bt.quote{grid-area:quote;background:linear-gradient(155deg,#17A159,#0C7A40);border:0;color:#fff;justify-content:space-between;gap:14px}
+  .bt.quote .qm{font-family:Georgia,serif;font-size:64px;line-height:.5;font-weight:700;opacity:.55}
+  .bt.quote p{font-size:19px;font-weight:600;line-height:1.4}
+  .bt.quote .by{font-size:13px;opacity:.9;font-weight:600}
+
+  /* ---------- TIMELINE ---------- */
+  /* ---------- JOURNEY (scroll-pinned plant growth) ---------- */
+  .journey{position:relative;background:#fff}
+  .journey.pinned{height:440vh}
+  .journey-pin{padding:70px 0}
+  .journey.pinned .journey-pin{position:sticky;top:0;height:100vh;padding:0;display:flex;align-items:center;overflow:hidden}
+  .journey-inner{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .journey-top{margin-bottom:30px}
+  .journey-top h2{font-size:clamp(30px,4vw,48px)}
+  .journey-top .u{width:56px;height:3px;background:var(--accent);border-radius:2px;margin-top:14px}
+  .jprog{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap}
+  .jprog .step{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted);opacity:.45;transition:.3s}
+  .jprog .step .dot{width:11px;height:11px;border-radius:50%;background:var(--line);transition:.3s}
+  .jprog .step.on{opacity:1;color:var(--ink)}
+  .jprog .step.on .dot{background:var(--orange);box-shadow:0 0 0 4px rgba(240,104,46,.18)}
+  .journey-grid{display:grid;grid-template-columns:1fr;gap:36px}
+  .journey.pinned .journey-grid{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+  .plant{display:none}
+  .journey.pinned .plant{display:flex;justify-content:center;align-items:flex-end;height:62vh;min-height:400px;position:relative}
+  .plant svg{height:100%;width:auto;overflow:visible;transition:opacity .5s}
+  .lantoa-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;opacity:0;transform:scale(.94);transition:opacity .7s,transform .7s;pointer-events:none}
+  .mark-wrap{height:88%;display:flex;align-items:flex-end;transition:opacity .5s}
+  .mark-img{height:100%;width:auto;object-fit:contain;transition:opacity .5s;will-change:clip-path}
+  .plant.reveal .mark-wrap{opacity:0}
+  .plant.reveal .lantoa-img{opacity:1;transform:scale(1)}
+  .stem{fill:none;stroke:#1E3A6B;stroke-width:13;stroke-linecap:round}
+  .leaf-g{transform-box:fill-box;transform-origin:0% 100%;opacity:0;transform:scale(.12);transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .45s}
+  .leaf-g.grown{opacity:1;transform:scale(1)}
+  .jstages{position:relative}
+  .jstage{margin-bottom:38px}
+  .journey.pinned .jstages{min-height:340px}
+  .journey.pinned .jstage{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(26px);transition:opacity .55s,transform .55s;pointer-events:none;display:flex;flex-direction:column;justify-content:center}
+  .journey.pinned .jstage.on{opacity:1;transform:none;pointer-events:auto}
+  .jstage .yr{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--orange);margin-bottom:6px}
+  .jstage .nm{font-size:clamp(28px,3.6vw,44px);font-weight:700;color:var(--ink);line-height:1.05;margin-bottom:12px}
+  .jstage h4{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:12px}
+  .jstage p{font-size:16px;color:var(--muted);max-width:520px;margin-bottom:26px}
+  .jnums{display:flex;gap:34px;flex-wrap:wrap}
+  .jnums .num b{font-size:clamp(24px,3vw,34px);font-weight:800;color:var(--ink);display:block;line-height:1}
+  .jnums .num span{font-size:13px;color:var(--muted);font-weight:600}
+
+  /* ---------- VALUES (Areas-of-work style carousel) ---------- */
+  .aow{overflow:hidden}
+  .aow-track{display:flex;gap:28px;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+  .aowc{flex:0 0 calc((100% - 56px)/3)}
+  .aow-tile{position:relative;background:var(--tint);border-radius:16px;aspect-ratio:1.6/1;display:grid;place-items:center}
+  .aow-ic{position:relative;display:inline-grid;place-items:center}
+  .aow-ic .ico{width:96px;height:96px}
+  .aow-check{position:absolute;top:-14px;right:-18px;width:50px;height:48px;filter:drop-shadow(0 6px 12px rgba(30,58,107,.35));animation:bob 3s ease-in-out infinite;z-index:2}
+  .aow-check svg{width:100%;height:100%;display:block}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .aowc h3{font-size:22px;margin-top:28px;display:flex;align-items:center;gap:10px;cursor:pointer}
+  .aowc h3 .ar{color:var(--accent);transition:transform .2s}
+  .aowc:hover h3 .ar{transform:translateX(5px)}
+  .aowc p{color:var(--muted);margin-top:12px;font-size:15px}
+  .aow-foot{display:flex;justify-content:space-between;align-items:center;margin-top:40px}
+  .aow-dots{display:flex;gap:10px}
+  .aow-dots span{width:11px;height:11px;border-radius:50%;border:1.6px solid var(--accent);opacity:.45;cursor:pointer;transition:.2s}
+  .aow-dots span.on{background:var(--accent);opacity:1}
+  .aow-nav{display:flex;gap:12px}
+  .aow-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:18px;cursor:pointer;transition:.2s}
+  .aow-nav button:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---------- BRANDS ---------- */
+  .brands{text-align:center}
+  .roles{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0 40px}
+  .role{border:2px solid var(--ink);color:var(--ink);border-radius:44px;padding:7px 22px;font-weight:600;font-size:14px}
+  .logo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .logo-grid .cell{background:#fff;border:1px solid var(--line);border-radius:14px;height:104px;display:grid;place-items:center;color:var(--muted);font-weight:600;font-size:14px;transition:.2s}
+  .logo-grid .cell:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---------- FINAL CTA ---------- */
+  .final{background:linear-gradient(120deg,var(--ink) 0%,var(--ink-2) 100%);color:#fff;text-align:center;padding:96px 24px}
+  .final h2{color:#fff;font-size:clamp(30px,4vw,46px);max-width:840px;margin:0 auto 20px;line-height:1.12}
+  .final p{color:#C6D2E8;max-width:620px;margin:0 auto 34px;font-size:17px}
+  .final .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink-2);color:#AEBBD3;padding:66px 0 28px;font-size:14.5px}
+  .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.12)}
+  footer h5{color:#fff;font-size:15px;font-weight:600;margin-bottom:18px}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  footer ul a:hover{color:#fff}
+  .foot-logo{background:#fff;border-radius:12px;padding:14px 16px;display:inline-block;margin-bottom:18px}
+  .foot-logo img{height:40px}
+  .foot-about{max-width:300px;line-height:1.7}
+  .foot-contact div{margin-bottom:10px}
+  .fbottom{display:flex;justify-content:space-between;align-items:center;padding-top:22px;flex-wrap:wrap;gap:12px;color:#8698BC;font-size:13px}
+
+  @media(max-width:960px){
+    .nav ul,.nav-right .sep,.nav-right .ico{display:none}
+    .burger{display:flex}
+    .hero .grid,.feat,.collab,.slide{grid-template-columns:1fr}
+    .slide .txt{padding:40px 34px}
+    .slide img{min-height:260px}
+    .blob{height:400px}
+    .areas,.tl,.vals{grid-template-columns:1fr 1fr}
+    .aowc{flex:0 0 calc((100% - 28px)/2)}
+    .init-slide{grid-template-columns:1fr}
+    .init-slide .txt{order:2;padding:40px 34px 96px}
+    .init-slide .poster{order:1;min-height:260px}
+    .init-foot{left:34px;bottom:34px}
+    .prod-grid{grid-template-columns:1fr 1fr}
+    .news3{grid-template-columns:1fr}
+    .stat-bento{grid-template-columns:1fr 1fr;grid-template-areas:"big big" "s1 s2" "img s3" "quote quote"}
+    .logo-grid{grid-template-columns:repeat(3,1fr)}
+    .fgrid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:560px){
+    .areas,.tl,.vals,.logo-grid,.fgrid{grid-template-columns:1fr}
+    .stat-bento{grid-template-columns:1fr;grid-template-areas:"big" "img" "s1" "quote" "s2" "s3"}
+    .aowc{flex:0 0 100%}
+    .prod-grid{grid-template-columns:1fr}
+    .sec{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><img src="assets/logo-color.png" alt="Thanh Trang Pharma" /></a>
+    <nav>
+      <ul>
+        <li><a href="#about">Về chúng tôi <span class="car">▼</span></a></li>
+        <li><a href="#solutions">Giải pháp <span class="car">▼</span></a></li>
+        <li><a href="#capabilities">Năng lực</a></li>
+        <li><a href="#journey">Hành trình</a></li>
+        <li><a href="#partners">Đối tác</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      <div class="sep"></div>
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 3H3.6C3 3 2.5 3.5 2.5 4.1v15.8c0 .6.5 1.1 1.1 1.1h16.8c.6 0 1.1-.5 1.1-1.1V4.1c0-.6-.5-1.1-1.1-1.1zM8.3 18.3H5.6V9.6h2.7v8.7zM6.9 8.4c-.9 0-1.6-.7-1.6-1.6s.7-1.6 1.6-1.6 1.6.7 1.6 1.6-.7 1.6-1.6 1.6zm11.4 9.9h-2.7v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-2.7V9.6h2.6v1.2h.1c.4-.7 1.2-1.4 2.5-1.4 2.7 0 3.2 1.8 3.2 4.1v4.8z"/></svg>
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.8 3.7-3.8 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.5V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+      <button class="burger" id="burger" aria-label="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="#about">Về chúng tôi</a>
+    <a href="#solutions">Giải pháp</a>
+    <a href="#capabilities">Năng lực</a>
+    <a href="#journey">Hành trình</a>
+    <a href="#partners">Đối tác</a>
+  </div>
+</header>
+
+<!-- HERO CAROUSEL (4 banner: Corporate · Global Partnership · Healthcare · People & Future) -->
+<section class="hero">
+  <div class="hero-vp">
+    <div class="hero-track" id="heroTrack">
+
+      <!-- 01 Corporate Brand -->
+      <div class="hero-slide">
+        <div class="wrap grid">
+          <div>
+            <div class="hero-tag">Kräuterhaus Sanct Bernhard · Việt Nam</div>
+            <h1>Hơn một thập kỷ<br>xây dựng <span class="accent">niềm tin</span></h1>
+            <p class="lead">Trao tâm tín – gửi đồng hành. Từ những nền tảng đầu tiên, Thanh Trang Pharma từng bước phát triển năng lực và tạo ra giá trị thiết thực cho sức khỏe cộng đồng.</p>
+            <div class="cta-row">
+              <a href="#about" class="pill">Về Thanh Trang Pharma <span class="arw">→</span></a>
+              <a href="#contact" class="pill ink">Trở thành đối tác <span class="arw">→</span></a>
+            </div>
+          </div>
+          <div><img class="blob leaf" src="assets/hero-main.jpg" alt="Thanh Trang Pharma" /></div>
+        </div>
+      </div>
+
+      <!-- 02 Global Partnership -->
+      <div class="hero-slide hero-bg" style="background-image:url('assets/hero-handshake.jpg')">
+        <div class="wrap grid">
+          <div>
+            <div class="hero-tag">Global Partnership</div>
+            <h1>Từ thế giới đến Việt Nam,<br>bằng những <span class="accent">kết nối đáng tin cậy</span></h1>
+            <p class="lead">Thanh Trang Pharma kết nối các thương hiệu chăm sóc sức khỏe uy tín với thị trường Việt Nam, đồng hành cùng đối tác phát triển thương hiệu và mở rộng thị trường.</p>
+            <div class="cta-row">
+              <a href="#partners" class="pill solid">Khám phá đối tác <span class="arw">→</span></a>
+              <a href="#contact" class="pill">Liên hệ với chúng tôi <span class="arw">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 Healthcare Solutions -->
+      <div class="hero-slide hero-bg" style="background-image:url('assets/cluster-micro.jpg')">
+        <div class="wrap grid">
+          <div>
+            <div class="hero-tag">Healthcare Solutions</div>
+            <h1>Điều tốt cho sức khỏe,<br><span class="accent">trước hết phải đáng tin</span></h1>
+            <p class="lead">Thanh Trang Pharma lựa chọn và phát triển những sản phẩm, thương hiệu và giải pháp chăm sóc sức khỏe dựa trên tiêu chuẩn chất lượng, nguồn gốc rõ ràng và nền tảng khoa học.</p>
+            <div class="cta-row">
+              <a href="#solutions" class="pill solid">Khám phá sản phẩm <span class="arw">→</span></a>
+              <a href="#about" class="pill">Về chúng tôi <span class="arw">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 People & Future -->
+      <div class="hero-slide hero-bg" style="background-image:url('assets/vm-family.jpg')">
+        <div class="wrap grid">
+          <div>
+            <div class="hero-tag">People &amp; Future</div>
+            <h1>Cùng đối tác <span class="accent">tạo dựng<br>giá trị dài hạn</span></h1>
+            <p class="lead">Thanh Trang Pharma xây dựng quan hệ hợp tác trên nền tảng tin cậy, minh bạch và cùng phát triển; hướng tới những giá trị bền vững cho đối tác, khách hàng và cộng đồng.</p>
+            <div class="cta-row">
+              <a href="#contact" class="pill solid">Trở thành đối tác <span class="arw">→</span></a>
+              <a href="#contact" class="pill">Liên hệ với chúng tôi <span class="arw">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="wrap hero-ctrl">
+    <div class="hero-dots" id="heroDots"></div>
+    <div class="hero-nav">
+      <button id="heroPrev" aria-label="prev">←</button>
+      <button id="heroNext" aria-label="next">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS (Giải pháp chăm sóc sức khỏe — poster carousel) -->
+<section class="sec" id="solutions">
+  <div class="wrap">
+    <div class="row-head">
+      <div class="sh"><h2>Giải pháp chăm sóc sức khỏe</h2><div class="u"></div></div>
+      <a href="#partners" class="pill" style="font-size:14px;padding:5px 6px 5px 16px">Xem tất cả <span class="arw" style="width:26px;height:26px">→</span></a>
+    </div>
+    <div class="init">
+      <div class="init-track" id="initTrack">
+        <div class="init-slide">
+          <div class="txt">
+            <div class="tag">Chăm sóc sức khỏe gia đình</div>
+            <h3>Đồng hành cùng sức khỏe mỗi ngày của gia đình Việt</h3>
+            <p>Danh mục sản phẩm chăm sóc sức khỏe phù hợp với nhu cầu hằng ngày — an toàn, chất lượng và nguồn gốc rõ ràng.</p>
+            <a href="#contact" class="pill">Khám phá sản phẩm <span class="arw">→</span></a>
+          </div>
+          <div class="poster"><span class="badge">Family Care</span><img src="assets/cluster-family.jpg" alt="Chăm sóc sức khỏe gia đình"></div>
+        </div>
+        <div class="init-slide">
+          <div class="txt">
+            <div class="tag">Thực phẩm chức năng</div>
+            <h3>Hỗ trợ sức khỏe mỗi ngày</h3>
+            <p>Danh mục thực phẩm chức năng hỗ trợ sức khỏe hằng ngày — an toàn, chất lượng và nguồn gốc rõ ràng.</p>
+            <a href="#contact" class="pill">Khám phá sản phẩm <span class="arw">→</span></a>
+          </div>
+          <div class="poster"><span class="badge">Thực phẩm chức năng</span><img src="assets/poster-tpcn.png" alt="Thực phẩm chức năng"></div>
+        </div>
+        <div class="init-slide">
+          <div class="txt">
+            <div class="tag">Dinh dưỡng &amp; thảo dược</div>
+            <h3>Kräuterhaus Sanct Bernhard — chuẩn chất lượng châu Âu</h3>
+            <p>Thương hiệu thảo dược &amp; dinh dưỡng từ Đức, phát triển trên nền tảng khoa học và tiêu chuẩn chất lượng nghiêm ngặt.</p>
+            <a href="#partners" class="pill">Khám phá thương hiệu <span class="arw">→</span></a>
+          </div>
+          <div class="poster"><span class="badge">Kräuterhaus Sanct Bernhard</span><img src="assets/poster-neon.jpg" alt="Dinh dưỡng và thảo dược"></div>
+        </div>
+        <div class="init-slide">
+          <div class="txt">
+            <div class="tag">Giải pháp cho cơ sở y tế</div>
+            <h3>Danh mục đạt tiêu chuẩn cao cho bệnh viện &amp; cơ sở y tế</h3>
+            <p>Sản phẩm và giải pháp đáp ứng những kênh phân phối yêu cầu tiêu chuẩn chất lượng cao nhất.</p>
+            <a href="#contact" class="pill">Tìm hiểu thêm <span class="arw">→</span></a>
+          </div>
+          <div class="poster"><span class="badge">Medical Solutions</span><img src="assets/cluster-micro.jpg" alt="Giải pháp cho cơ sở y tế"></div>
+        </div>
+      </div>
+      <div class="init-foot">
+        <div class="init-nav">
+          <button id="initPrev" aria-label="prev">←</button>
+          <button id="initNext" aria-label="next">→</button>
+        </div>
+        <div class="init-dots" id="initDots"></div>
+      </div>
+    </div>
+
+    <div class="pmark-title">Sản phẩm nổi bật</div>
+    <div class="pmarquee">
+      <div class="pmarquee-track" id="pmarkTrack">
+        <div class="pcell"><div class="ph"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="11" y="17" width="42" height="12" rx="6" fill="#C7D9E9"/><ellipse cx="32" cy="20" rx="10" ry="3.2" fill="#EAF1F8"/><rect x="14" y="26" width="36" height="27" rx="7" fill="#DCE8F3"/><rect x="14" y="38" width="36" height="15" fill="#CFE0EE"/><path d="M14 33h36" stroke="#B9CFE2" stroke-width="1.6"/></svg></div><div class="nm">Curcuma Gesichtscreme 100ml</div><div class="br">Sanct Bernhard</div></div>
+        <div class="pcell"><div class="ph"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="24" y="14" width="16" height="9" rx="3" fill="#C7D9E9"/><path d="M22 25c0-1.7 1.3-3 3-3h14c1.7 0 3 1.3 3 3l-2 24c-.2 2-1.9 3.5-3.9 3.5H27.9c-2 0-3.7-1.5-3.9-3.5L22 25z" fill="#DCE8F3"/><rect x="26" y="34" width="12" height="12" rx="2" fill="#EAF1F8"/></svg></div><div class="nm">Curcuma Handcreme 100ml</div><div class="br">Sanct Bernhard</div></div>
+        <div class="pcell"><div class="ph"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="25" y="9" width="14" height="8" rx="2" fill="#C7D9E9"/><rect x="19" y="17" width="26" height="38" rx="6" fill="#DCE8F3"/><rect x="23" y="30" width="18" height="17" rx="2" fill="#fff"/></svg></div><div class="nm">Viên uống nghệ Curcuma</div><div class="br">Kräuterhaus</div></div>
+        <div class="pcell"><div class="ph"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="25" y="9" width="14" height="8" rx="2" fill="#C7D9E9"/><rect x="19" y="17" width="26" height="38" rx="6" fill="#DCE8F3"/><rect x="23" y="30" width="18" height="17" rx="2" fill="#fff"/></svg></div><div class="nm">Vitamin C tăng đề kháng</div><div class="br">Kräuterhaus</div></div>
+        <div class="pcell"><div class="ph"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="25" y="9" width="14" height="8" rx="2" fill="#C7D9E9"/><rect x="19" y="17" width="26" height="38" rx="6" fill="#DCE8F3"/><rect x="23" y="30" width="18" height="17" rx="2" fill="#fff"/></svg></div><div class="nm">Omega-3 tim mạch &amp; trí não</div><div class="br">Kräuterhaus</div></div>
+        <div class="pcell"><div class="ph"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="24" y="14" width="16" height="9" rx="3" fill="#C7D9E9"/><path d="M22 25c0-1.7 1.3-3 3-3h14c1.7 0 3 1.3 3 3l-2 24c-.2 2-1.9 3.5-3.9 3.5H27.9c-2 0-3.7-1.5-3.9-3.5L22 25z" fill="#DCE8F3"/><rect x="26" y="34" width="12" height="12" rx="2" fill="#EAF1F8"/></svg></div><div class="nm">Kem dưỡng thảo dược</div><div class="br">Sanct Bernhard</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLABORATING BAND (Phụng sự) -->
+<section class="sec tint" id="about">
+  <div class="wrap collab">
+    <img class="leaf leaf-flip" src="assets/vm-hands.jpg" alt="Sứ mệnh Thanh Trang" />
+    <div>
+      <h2>Phụng sự sức khỏe cộng đồng, <span class="accent">bằng những kết nối có giá trị</span></h2>
+      <p><span class="em">Thanh Trang Pharma</span> phụng sự sức khỏe cộng đồng bằng việc kết nối và mang đến những sản phẩm, thương hiệu và giải pháp chăm sóc sức khỏe chất lượng, đáng tin cậy; đồng thời tạo dựng những giá trị bền vững cho khách hàng, đối tác và cộng đồng.</p>
+      <p>Hơn một thập kỷ phát triển giúp Thanh Trang Pharma hình thành nền tảng về con người, chất lượng và niềm tin — nền tảng vững chắc cho hành trình phát triển dài hạn.</p>
+      <div style="margin-top:26px"><a href="#journey" class="pill">Về Thanh Trang Pharma <span class="arw">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES (04 — Tâm · Tín · Đồng hành) -->
+<section class="sec" id="values">
+  <div class="wrap">
+    <div class="row-head">
+      <div class="sh"><h2>Giá trị cốt lõi</h2><div class="u"></div></div>
+      <a href="#about" class="pill" style="font-size:14px;padding:5px 6px 5px 16px">Xem tất cả <span class="arw" style="width:26px;height:26px">→</span></a>
+    </div>
+    <div class="aow">
+      <div class="aow-track" id="aowTrack">
+        <div class="aowc">
+          <div class="aow-tile">
+            <span class="aow-ic"><span class="aow-check"><svg viewBox="-45 -45 890 843"><path d="M769.7,208.7c-75.4-146.5-253-227-452.3-205.1C245.8,11.4,175,31.9,106.6,64.4C73.5,80,41.9,98.3,12.2,118.5 C-10.2,282.2-1.5,473.3,35.8,748c18.7,2,37.4,3.5,56.3,4.3c254.2,10.8,487.6-88,654.8-254.2C806.7,423.4,815.8,298.2,769.7,208.7" fill="#1E3A6B" stroke="#fff" stroke-width="46" stroke-linejoin="round"/><path d="M288 388 L378 474 L522 300" fill="none" stroke="#fff" stroke-width="76" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none">
+              <path d="M12 6.4C10.7 4 6.7 4.4 6.7 7.8c0 2.4 3.2 4.5 5.3 5.9 2.1-1.4 5.3-3.5 5.3-5.9 0-3.4-4-3.8-5.3-1.4z" fill="#1E3A6B"/>
+              <path d="M3.6 16.2c1.7 1.9 5.1 3.1 8.4 3.1s6.7-1.2 8.4-3.1" stroke="#2EAFC9" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M6.2 18.8 4.4 20.6M17.8 18.8l1.8 1.8" stroke="#2EAFC9" stroke-width="1.9" stroke-linecap="round"/>
+            </svg></span>
+          </div>
+          <h3>Tâm <span class="ar">→</span></h3>
+          <p>Lấy con người làm trung tâm — làm việc bằng sự tận tâm, trách nhiệm và tinh thần nhân văn.</p>
+        </div>
+        <div class="aowc">
+          <div class="aow-tile">
+            <span class="aow-ic"><span class="aow-check"><svg viewBox="-45 -45 890 843"><path d="M769.7,208.7c-75.4-146.5-253-227-452.3-205.1C245.8,11.4,175,31.9,106.6,64.4C73.5,80,41.9,98.3,12.2,118.5 C-10.2,282.2-1.5,473.3,35.8,748c18.7,2,37.4,3.5,56.3,4.3c254.2,10.8,487.6-88,654.8-254.2C806.7,423.4,815.8,298.2,769.7,208.7" fill="#1E3A6B" stroke="#fff" stroke-width="46" stroke-linejoin="round"/><path d="M288 388 L378 474 L522 300" fill="none" stroke="#fff" stroke-width="76" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none">
+              <path d="M8.8 12.5 6.5 22l5.5-2.9L17.5 22l-2.3-9.5z" fill="#1E3A6B" opacity=".92"/>
+              <circle cx="12" cy="9" r="6.6" fill="#1E3A6B"/>
+              <circle cx="12" cy="9" r="3.1" fill="#2EAFC9"/>
+            </svg></span>
+          </div>
+          <h3>Tín <span class="ar">→</span></h3>
+          <p>Giữ trọn cam kết — uy tín và sự chính trực là nền tảng, minh bạch và nhất quán giữa lời nói và việc làm.</p>
+        </div>
+        <div class="aowc">
+          <div class="aow-tile">
+            <span class="aow-ic"><span class="aow-check"><svg viewBox="-45 -45 890 843"><path d="M769.7,208.7c-75.4-146.5-253-227-452.3-205.1C245.8,11.4,175,31.9,106.6,64.4C73.5,80,41.9,98.3,12.2,118.5 C-10.2,282.2-1.5,473.3,35.8,748c18.7,2,37.4,3.5,56.3,4.3c254.2,10.8,487.6-88,654.8-254.2C806.7,423.4,815.8,298.2,769.7,208.7" fill="#1E3A6B" stroke="#fff" stroke-width="46" stroke-linejoin="round"/><path d="M288 388 L378 474 L522 300" fill="none" stroke="#fff" stroke-width="76" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none">
+              <circle cx="8" cy="8.2" r="3" fill="#1E3A6B"/>
+              <circle cx="16.4" cy="9.2" r="2.5" fill="#2EAFC9"/>
+              <path d="M8 12.4c-3.1 0-5.3 1.6-5.3 4V18H13.3v-1.6c0-2.4-2.2-4-5.3-4z" fill="#1E3A6B"/>
+              <path d="M16.4 12.6c-.85 0-1.6.13-2.28.4 1.05.92 1.68 2.05 1.68 3.4V18H21.3v-1.4c0-1.9-2-4-4.9-4z" fill="#2EAFC9"/>
+            </svg></span>
+          </div>
+          <h3>Đồng hành <span class="ar">→</span></h3>
+          <p>Cùng tạo giá trị bền vững — hợp tác, chia sẻ và cùng phát triển hướng tới những mục tiêu dài hạn.</p>
+        </div>
+      </div>
+    </div>
+    <div class="aow-foot">
+      <div class="aow-dots" id="aowDots"></div>
+      <div class="aow-nav">
+        <button id="aowPrev" aria-label="prev">←</button>
+        <button id="aowNext" aria-label="next">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="sec tint">
+  <div class="wrap">
+    <div class="sh" style="text-align:center;margin-bottom:44px"><h2>Những con số khẳng định năng lực</h2><div class="u" style="margin:16px auto 0"></div></div>
+    <div class="stat-bento">
+      <div class="bt big">
+        <b>5.000+</b>
+        <div class="lbl">Điểm bán trên toàn quốc</div>
+        <div class="d">Hệ thống nhà thuốc, cửa hàng mỹ phẩm và các điểm bán trong mạng lưới phân phối.</div>
+      </div>
+      <div class="bt img"><img src="assets/cluster-family.jpg" alt="Chăm sóc sức khỏe cộng đồng"></div>
+      <div class="bt quote">
+        <div class="qm">“</div>
+        <p>Trao tâm tín – gửi đồng hành, vì sức khỏe cộng đồng Việt Nam.</p>
+        <div class="by">— Thanh Trang Pharma</div>
+      </div>
+      <div class="bt s s1 accent"><b>1.000.000+</b><div class="lbl">Sản phẩm mỗi năm</div></div>
+      <div class="bt s s2"><b>100.000+</b><div class="lbl">Khách hàng mỗi tháng</div></div>
+      <div class="bt s s3"><b>10+</b><div class="lbl">Bệnh viện &amp; cơ sở y tế</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY (scroll-pinned) -->
+<section class="journey" id="journey">
+  <div class="journey-pin">
+    <div class="journey-inner">
+      <div class="journey-top">
+        <h2>Hành trình phát triển</h2><div class="u"></div>
+        <div class="jprog">
+          <div class="step"><span class="dot"></span>2017–2019</div>
+          <div class="step"><span class="dot"></span>2020–2022</div>
+          <div class="step"><span class="dot"></span>2023–2025</div>
+          <div class="step"><span class="dot"></span>2026 →</div>
+        </div>
+      </div>
+      <div class="journey-grid">
+        <!-- growing plant -->
+        <div class="plant">
+          <img class="lantoa-img" src="assets/lantoa.png" alt="Lan tỏa giá trị sức khỏe" />
+          <div class="mark-wrap"><img class="mark-img" src="assets/logo-mark.png" alt="Thanh Trang Pharma" /></div>
+        </div>
+        <!-- stages -->
+        <div class="jstages">
+          <div class="jstage on">
+            <span class="yr">2017 – 2019</span>
+            <div class="nm">Bén rễ</div>
+            <h4>Từ những điểm bán đầu tiên</h4>
+            <p>Bắt đầu xây dựng mạng lưới nhà thuốc và đưa những sản phẩm chăm sóc sức khỏe đầu tiên đến thị trường Việt Nam.</p>
+            <div class="jnums">
+              <div class="num"><b>500+</b><span>điểm bán đầu tiên</span></div>
+              <div class="num"><b>50+</b><span>SKU</span></div>
+              <div class="num"><b>3+</b><span>thương hiệu đồng hành</span></div>
+            </div>
+          </div>
+          <div class="jstage">
+            <span class="yr">2020 – 2022</span>
+            <div class="nm">Nuôi dưỡng</div>
+            <h4>Từ nền tảng đến hệ thống hoàn thiện</h4>
+            <p>Mở rộng mạng lưới phân phối, danh mục sản phẩm và củng cố quan hệ với các đối tác, điểm bán.</p>
+            <div class="jnums">
+              <div class="num"><b>2.000+</b><span>điểm bán</span></div>
+              <div class="num"><b>150+</b><span>SKU</span></div>
+              <div class="num"><b>20+</b><span>tỉnh thành</span></div>
+            </div>
+          </div>
+          <div class="jstage">
+            <span class="yr">2023 – 2025</span>
+            <div class="nm">Vươn mình</div>
+            <h4>Mở rộng hệ thống, nâng cao tiêu chuẩn</h4>
+            <p>Đưa sản phẩm vào bệnh viện, cơ sở y tế và những kênh phân phối yêu cầu tiêu chuẩn cao hơn.</p>
+            <div class="jnums">
+              <div class="num"><b>5.000+</b><span>điểm bán</span></div>
+              <div class="num"><b>10+</b><span>bệnh viện &amp; cơ sở y tế</span></div>
+              <div class="num"><b>300+</b><span>SKU</span></div>
+            </div>
+          </div>
+          <div class="jstage">
+            <span class="yr">2026 →</span>
+            <div class="nm">Lan tỏa</div>
+            <h4>Một giai đoạn phát triển mới</h4>
+            <p>Nâng cao năng lực quản trị, mở rộng hệ sinh thái thương hiệu và phát triển vai trò đối tác thị trường.</p>
+            <div class="jnums">
+              <div class="num"><b>1.000.000+</b><span>sản phẩm mỗi năm</span></div>
+              <div class="num"><b>100.000+</b><span>khách hàng mỗi tháng</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- (Giá trị cốt lõi đã chuyển lên sau phần Phụng sự) -->
+
+<!-- AREAS OF WORK (Năng lực) -->
+<section class="sec tint" id="capabilities">
+  <div class="wrap">
+    <div class="row-head">
+      <div class="sh"><h2>Năng lực đồng hành cùng đối tác</h2><div class="u"></div></div>
+      <a href="#contact" class="pill ink" style="font-size:14px;padding:5px 6px 5px 16px">Xem tất cả <span class="arw" style="width:26px;height:26px">→</span></a>
+    </div>
+    <div class="areas">
+      <div class="area">
+        <div class="ph"><img src="assets/hero-building.jpg" alt=""></div>
+        <div class="b"><div class="n"><svg viewBox="0 0 798.9 753.1"><path d="M769.7,208.7c-75.4-146.5-253-227-452.3-205.1C245.8,11.4,175,31.9,106.6,64.4C73.5,80,41.9,98.3,12.2,118.5 C-10.2,282.2-1.5,473.3,35.8,748c18.7,2,37.4,3.5,56.3,4.3c254.2,10.8,487.6-88,654.8-254.2C806.7,423.4,815.8,298.2,769.7,208.7" fill="#1E3A6B"/></svg><i>01</i></div><h3>Phân phối</h3><p>Kết nối sản phẩm với đúng thị trường, đúng điểm bán và đúng người tiêu dùng.</p></div>
+      </div>
+      <div class="area">
+        <div class="ph"><img src="assets/news-cphi.jpg" alt=""></div>
+        <div class="b"><div class="n"><svg viewBox="0 0 798.9 753.1"><path d="M769.7,208.7c-75.4-146.5-253-227-452.3-205.1C245.8,11.4,175,31.9,106.6,64.4C73.5,80,41.9,98.3,12.2,118.5 C-10.2,282.2-1.5,473.3,35.8,748c18.7,2,37.4,3.5,56.3,4.3c254.2,10.8,487.6-88,654.8-254.2C806.7,423.4,815.8,298.2,769.7,208.7" fill="#1E3A6B"/></svg><i>02</i></div><h3>Phát triển thị trường</h3><p>Từ hiện diện đến vị thế — mở rộng độ phủ và phát triển tăng trưởng dài hạn.</p></div>
+      </div>
+      <div class="area">
+        <div class="ph"><img src="assets/hero-handshake.jpg" alt=""></div>
+        <div class="b"><div class="n"><svg viewBox="0 0 798.9 753.1"><path d="M769.7,208.7c-75.4-146.5-253-227-452.3-205.1C245.8,11.4,175,31.9,106.6,64.4C73.5,80,41.9,98.3,12.2,118.5 C-10.2,282.2-1.5,473.3,35.8,748c18.7,2,37.4,3.5,56.3,4.3c254.2,10.8,487.6-88,654.8-254.2C806.7,423.4,815.8,298.2,769.7,208.7" fill="#1E3A6B"/></svg><i>03</i></div><h3>Đồng hành</h3><p>Cùng giải quyết vấn đề, cùng phát triển trên nền tảng tin cậy và chia sẻ trách nhiệm.</p></div>
+      </div>
+      <div class="area">
+        <div class="ph"><img src="assets/cluster-micro.jpg" alt=""></div>
+        <div class="b"><div class="n"><svg viewBox="0 0 798.9 753.1"><path d="M769.7,208.7c-75.4-146.5-253-227-452.3-205.1C245.8,11.4,175,31.9,106.6,64.4C73.5,80,41.9,98.3,12.2,118.5 C-10.2,282.2-1.5,473.3,35.8,748c18.7,2,37.4,3.5,56.3,4.3c254.2,10.8,487.6-88,654.8-254.2C806.7,423.4,815.8,298.2,769.7,208.7" fill="#1E3A6B"/></svg><i>04</i></div><h3>Kết nối</h3><p>Kết nối để tạo ra giá trị lớn hơn — liên kết các mắt xích trong hệ sinh thái để giá trị chăm sóc sức khỏe đến đúng nơi và đúng nhu cầu.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS / MEMBERS -->
+<section class="sec" id="partners">
+  <div class="wrap brands">
+    <div class="sh" style="display:inline-block"><h2>Hệ sinh thái thương hiệu</h2><div class="u" style="margin:16px auto 0"></div></div>
+    <p style="color:var(--muted);max-width:660px;margin:18px auto 0">Thanh Trang Pharma hợp tác, phân phối và phát triển các thương hiệu chăm sóc sức khỏe có giá trị tại thị trường Việt Nam.</p>
+    <div class="roles">
+      <div class="role">Distributor</div>
+      <div class="role">Partner</div>
+      <div class="role">Market Builder</div>
+    </div>
+    <div class="logo-grid">
+      <div class="cell">Kräuterhaus</div>
+      <div class="cell">Partner Brand</div>
+      <div class="cell">Partner Brand</div>
+      <div class="cell">Partner Brand</div>
+      <div class="cell">Partner Brand</div>
+      <div class="cell">Partner Brand</div>
+      <div class="cell">Partner Brand</div>
+      <div class="cell">Partner Brand</div>
+      <div class="cell">Partner Brand</div>
+      <div class="cell">+ Nhiều hơn</div>
+    </div>
+    <div style="margin-top:38px"><a href="#contact" class="pill">Khám phá thương hiệu <span class="arw">→</span></a></div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="contact">
+  <div class="wrap">
+    <h2>Cùng Thanh Trang phát triển những giá trị bền vững</h2>
+    <p>Nếu bạn đang tìm kiếm một đối tác có năng lực phân phối, phát triển thương hiệu và mở rộng thị trường trong lĩnh vực chăm sóc sức khỏe, Thanh Trang Pharma sẵn sàng đồng hành.</p>
+    <div class="cta-row">
+      <a href="mailto:info@thanhtrangpharma.vn" class="pill light">Trở thành đối tác <span class="arw">→</span></a>
+      <a href="mailto:info@thanhtrangpharma.vn" class="pill light">Liên hệ với chúng tôi <span class="arw">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="foot-logo"><img src="assets/logo-color.png" alt="Thanh Trang Pharma" /></div>
+        <p class="foot-about">Phụng sự sức khỏe cộng đồng bằng việc kết nối và mang đến những sản phẩm, thương hiệu và giải pháp chăm sóc sức khỏe chất lượng, đáng tin cậy.</p>
+      </div>
+      <div>
+        <h5>Khám phá</h5>
+        <ul>
+          <li><a href="#about">Về chúng tôi</a></li>
+          <li><a href="#values">Giá trị cốt lõi</a></li>
+          <li><a href="#journey">Hành trình phát triển</a></li>
+          <li><a href="#solutions">Giải pháp</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Hợp tác</h5>
+        <ul>
+          <li><a href="#partners">Hệ sinh thái thương hiệu</a></li>
+          <li><a href="#contact">Trở thành đối tác</a></li>
+          <li><a href="#capabilities">Năng lực đồng hành</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="foot-contact">
+        <h5>Liên hệ</h5>
+        <div>✉&nbsp;&nbsp;info@thanhtrangpharma.vn</div>
+        <div>📞&nbsp;&nbsp;(+84) ___ ___ ___</div>
+        <div>📍&nbsp;&nbsp;Việt Nam</div>
+      </div>
+    </div>
+    <div class="fbottom">
+      <div>© 2026 Thanh Trang Pharma. All Rights Reserved.</div>
+      <div>Kräuterhaus Sanct Bernhard · Official Partner in Vietnam</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const b=document.getElementById('burger'),m=document.getElementById('mnav');
+  b.addEventListener('click',()=>m.classList.toggle('open'));
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>m.classList.remove('open')));
+  // hero carousel (4 banners)
+  (function(){
+    const track=document.getElementById('heroTrack');if(!track)return;
+    const total=track.children.length;const dotsC=document.getElementById('heroDots');
+    let i=0,timer;
+    function paint(){
+      track.style.transform=`translateX(-${i*100}%)`;
+      [...dotsC.children].forEach((d,k)=>d.className=k===i?'on':'');
+    }
+    function go(n){i=(n+total)%total;paint();}
+    for(let k=0;k<total;k++){const s=document.createElement('span');if(k===0)s.className='on';s.onclick=()=>{go(k);reset();};dotsC.appendChild(s);}
+    function reset(){clearInterval(timer);timer=setInterval(()=>go(i+1),6500);}
+    document.getElementById('heroNext').onclick=()=>{go(i+1);reset();};
+    document.getElementById('heroPrev').onclick=()=>{go(i-1);reset();};
+    paint();reset();
+  })();
+
+  // values "areas of work" carousel
+  (function(){
+    const track=document.getElementById('aowTrack');if(!track)return;
+    const cards=[...track.children];const dotsC=document.getElementById('aowDots');
+    const foot=document.querySelector('.aow-foot');let page=0;
+    const perPage=()=>window.innerWidth<=560?1:window.innerWidth<=960?2:3;
+    const pages=()=>Math.ceil(cards.length/perPage());
+    function render(){
+      const pp=perPage(),pg=pages();if(page>pg-1)page=pg-1;
+      const cw=cards[0].getBoundingClientRect().width,gap=28;
+      const shift=Math.min(page*pp,cards.length-pp);
+      track.style.transform=`translateX(-${Math.max(0,shift)*(cw+gap)}px)`;
+      dotsC.innerHTML='';
+      for(let k=0;k<pg;k++){const s=document.createElement('span');if(k===page)s.className='on';s.onclick=()=>{page=k;render();};dotsC.appendChild(s);}
+      foot.style.display=pg>1?'flex':'none';
+    }
+    document.getElementById('aowNext').onclick=()=>{page=Math.min(page+1,pages()-1);render();};
+    document.getElementById('aowPrev').onclick=()=>{page=Math.max(page-1,0);render();};
+    let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,150);});
+    render();
+  })();
+
+  // solutions poster carousel
+  (function(){
+    const track=document.getElementById('initTrack');if(!track)return;
+    const total=track.children.length;const dotsC=document.getElementById('initDots');
+    let i=0,timer;
+    function paint(){track.style.transform=`translateX(-${i*100}%)`;[...dotsC.children].forEach((d,k)=>d.className=k===i?'on':'');}
+    function go(n){i=(n+total)%total;paint();}
+    for(let k=0;k<total;k++){const s=document.createElement('span');if(k===0)s.className='on';s.onclick=()=>{go(k);reset();};dotsC.appendChild(s);}
+    function reset(){clearInterval(timer);timer=setInterval(()=>go(i+1),6500);}
+    document.getElementById('initNext').onclick=()=>{go(i+1);reset();};
+    document.getElementById('initPrev').onclick=()=>{go(i-1);reset();};
+    paint();reset();
+  })();
+
+  // products — auto marquee (duplicate content for seamless loop)
+  (function(){
+    const t=document.getElementById('pmarkTrack');if(!t)return;
+    t.innerHTML+=t.innerHTML;
+  })();
+
+  // journey — scroll-pinned plant growth
+  (function(){
+    const journey=document.getElementById('journey');if(!journey)return;
+    const stages=[...journey.querySelectorAll('.jstage')];
+    const steps=[...journey.querySelectorAll('.jprog .step')];
+    const leaves=[...journey.querySelectorAll('.leaf-g')];
+    const stem=journey.querySelector('.stem');
+    const markImg=journey.querySelector('.mark-img');
+    const n=stages.length;let stemLen=0;
+    const canPin=()=>window.innerWidth>900 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function setup(){ if(stem){stemLen=stem.getTotalLength();stem.style.strokeDasharray=stemLen;} }
+    function apply(p){
+      if(stem)stem.style.strokeDashoffset=stemLen*(1-Math.max(0.04,p));
+      if(markImg){var pv=Math.min(1,Math.max(0,p));markImg.style.clipPath='inset('+((1-pv)*100).toFixed(1)+'% 0 0 0)';markImg.style.webkitClipPath=markImg.style.clipPath;}
+      leaves.forEach(lf=>{const th=parseFloat(lf.dataset.th||'0.1');lf.classList.toggle('grown',p>=th);});
+      let idx=Math.min(n-1,Math.max(0,Math.floor(p*n)));
+      stages.forEach((s,k)=>s.classList.toggle('on',k===idx));
+      steps.forEach((s,k)=>s.classList.toggle('on',k<=idx));
+      var plant=journey.querySelector('.plant');if(plant)plant.classList.toggle('reveal',p>=0.88);
+    }
+    function onScroll(){
+      if(!journey.classList.contains('pinned'))return;
+      const total=journey.offsetHeight-window.innerHeight;
+      const scrolled=Math.min(Math.max(-journey.getBoundingClientRect().top,0),total);
+      apply(total>0?scrolled/total:0);
+    }
+    function init(){
+      if(canPin()){journey.classList.add('pinned');setup();apply(0);}
+      else{journey.classList.remove('pinned');stages.forEach(s=>s.classList.add('on'));steps.forEach(s=>s.classList.add('on'));leaves.forEach(l=>l.classList.add('grown'));if(stem){stem.style.strokeDasharray='none';stem.style.strokeDashoffset=0;}if(markImg)markImg.style.clipPath='none';}
+    }
+    init();
+    window.addEventListener('scroll',onScroll,{passive:true});
+    let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{init();onScroll();},200);});
+  })();
+</script>
+</body>
+</html>
